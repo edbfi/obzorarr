@@ -115,9 +115,7 @@ const ERROR_KEYS = new Set<PropertyKey>([
 
 type CipherError = SecretFormatError | SecretKeyMismatchError | SecretDecryptError;
 type CipherErrorClass =
-	| typeof SecretFormatError
-	| typeof SecretKeyMismatchError
-	| typeof SecretDecryptError;
+	typeof SecretFormatError | typeof SecretKeyMismatchError | typeof SecretDecryptError;
 
 /**
  * Awaits a rejection that must be one of `classes`, after checking that the error carries
