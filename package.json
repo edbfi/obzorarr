@@ -33,7 +33,7 @@
 		"@pandacss/dev": "2.7.0",
 		"@pandacss/preset-base": "2.7.0",
 		"@pandacss/vite": "2.7.0",
-		"@playwright/test": "1.66.0",
+		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-bun": "1.0.3",
 		"@sveltejs/kit": "3.5.2",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
