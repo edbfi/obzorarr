@@ -28,7 +28,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
       - name: Review with Claude subscription
-        uses: pullfrog/pullfrog@9d852ec0324b229b60a0039648a135a7f2c81f74 # v0.1.182
+        uses: pullfrog/pullfrog@4aeccc0c8870c753276f7abe6a646b3cec818780 # v0.1.193
         with:
           prompt: ${{ inputs.prompt }}
           model: anthropic/claude-sonnet
