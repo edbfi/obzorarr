@@ -59,6 +59,8 @@ export default defineConfig({
 	],
 	// The dev server serves the generated Panda runtime.
 	server: { fs: { allow: ["styled-system"] } },
+	// Even small font subsets must load from this origin under font-src 'self'.
+	build: { assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined) },
 	test: {
 		environment: "node",
 		// Vitest empties every CSS import unless told otherwise; the refusal pages read Panda's

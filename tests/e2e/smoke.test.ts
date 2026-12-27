@@ -33,7 +33,8 @@ test("the bundled fonts load under the names Panda's font tokens give them", asy
 		const counts: Record<string, number> = {};
 		for (const name of ["display", "body", "mono"]) {
 			const family = root.getPropertyValue(`--fonts-${name}`).split(",")[0]?.trim() ?? "";
-			counts[name] = (await document.fonts.load(`16px ${family}`)).length;
+			// Include an arrow to exercise the small extra subset under font-src 'self'.
+			counts[name] = (await document.fonts.load(`16px ${family}`, "A→")).length;
 		}
 		return counts;
 	});

@@ -53,7 +53,7 @@ repos:
       - id: zizmor
 
   - repo: https://github.com/edbfi/edbfi-ci
-    rev: 92cafe1bbed1ae6dccb70188c33a0dfa5d776b1c  # frozen: v0.2.0
+    rev: 64ec9ea26ef33a76212737b7b661e0327c010198  # frozen: v0.2.1
     hooks:
       - id: privileged-jobs
       - id: check-peers
