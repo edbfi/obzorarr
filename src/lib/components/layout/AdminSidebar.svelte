@@ -73,11 +73,10 @@ const railCentred = $derived(rail ? railCentredClass : undefined);
 	<nav aria-label={m.admin_nav_label()} class={css({ flex: "1" })}>
 		<ul class={css({ display: "flex", flexDirection: "column", gap: "xs" })}>
 			{#each links as link (link.href)}
-				{@const current = page.url.pathname.startsWith(link.section)}
 				<li>
 					<a
 						href={link.href}
-						aria-current={current ? "page" : undefined}
+						aria-current={page.url.pathname.startsWith(link.section) ? "page" : undefined}
 						class={[
 							css({
 								display: "flex",

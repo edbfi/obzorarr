@@ -89,7 +89,7 @@ const submit: SubmitFunction = () => {
 	<form
 		method="post"
 		novalidate
-		use:enhance={submit}
+		{@attach enhance(submit)}
 		class={css({ display: "flex", flexDirection: "column", gap: "xl", marginBlockStart: "xl" })}
 	>
 		<ErrorSummary bind:this={summary} {problems} />

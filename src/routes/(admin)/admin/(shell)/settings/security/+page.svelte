@@ -167,7 +167,7 @@ const button = css({
 			method="post"
 			action="?/password"
 			novalidate
-			use:enhance={savePassword}
+			{@attach enhance(savePassword)}
 			class={css({ display: "flex", flexDirection: "column", gap: "xl" })}
 		>
 			<!-- Inside the Password section, so its heading is one level below the section's. -->
@@ -237,7 +237,7 @@ const button = css({
 			</div>
 			{#if data.otherSessions > 0}
 				<p class={message}>{m.security_sessions_count({ count: data.otherSessions })}</p>
-				<form method="post" action="?/sessions" use:enhance={signOutElsewhere}>
+				<form method="post" action="?/sessions" {@attach enhance(signOutElsewhere)}>
 					<button
 						type="submit"
 						disabled={signingOut || saving}
