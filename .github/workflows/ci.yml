@@ -1,7 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Copy as .github/workflows/ci.yml; adapt commands, directories and runners to the repo.
-# Give each repo its own weekly minute. Every added PR job belongs in ci-ok. No paths: filter:
-# a skipped workflow leaves the required checks pending.
+# Keep ci-ok unconditional so every pull request reports the required check.
 # Bun only: a bare bin runs its `#!/usr/bin/env node` with the runner's Node, so scripts run with
 # `bun run --bun`, bins with `bunx --bun`, and lifecycle scripts call `bun --bun <bin>` (bun ci
 # ignores --bun there, oven-sh/bun#44584).
@@ -16,13 +14,16 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && format('ci-pr-{0}-{1}', github.event.pull_request.number, github.event.pull_request.head.sha) || format('ci-{0}', github.sha) }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  checks:
+  ci-ok:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     permissions: { contents: read }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with: { version: latest-known, require-checksums: true, enable-cache: false }
+      - run: uv python install 3.15
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with: { bun-version-file: package.json }
       - name: Fail on node, npm and npx (Bun only)
@@ -36,43 +37,9 @@ jobs:
       - run: bun ci
       - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
         with: { extra-args: "--all-files --hook-stage manual" }
-  smoke:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions: { contents: read }
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { persist-credentials: false }
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with: { bun-version-file: package.json }
-      - name: Fail on node, npm and npx (Bun only)
-        run: |
-          mkdir -p "$RUNNER_TEMP/bun-only"
-          for tool in node npm npx; do
-            printf '#!/bin/sh\necho "::error::%s called; run it under Bun (--bun)" >&2\nexit 97\n' "$tool" > "$RUNNER_TEMP/bun-only/$tool"
-            chmod +x "$RUNNER_TEMP/bun-only/$tool"
-          done
-          echo "$RUNNER_TEMP/bun-only" >> "$GITHUB_PATH"
-      - run: bun ci
       - run: bunx --bun playwright install --with-deps chromium
       - run: bun run --bun build
       - run: bun run --bun smoke
-  ci-ok:
-    if: always()
-    needs: [checks, smoke]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions: {}
-    steps:
-      - env:
-          NEEDS: ${{ toJSON(needs) }}
-          ALLOWED_SKIPS: ""
-        run: |
-          jq -e --arg skips "$ALLOWED_SKIPS" '
-            ($skips | split(",") | map(select(. != ""))) as $allowed
-            | length > 0 and all(to_entries[]; .value.result == "success"
-                or (.value.result == "skipped" and (.key | IN($allowed[]))))
-          ' <<<"$NEEDS" >/dev/null || { echo "::error::ci-ok failed: $(jq -c 'map_values(.result)' <<<"$NEEDS")"; exit 1; }
   audit:
     if: github.event_name != 'pull_request'
     strategy: { fail-fast: false, matrix: { dir: ["."] } }

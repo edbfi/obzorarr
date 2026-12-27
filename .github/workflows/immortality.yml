@@ -10,8 +10,8 @@ name: immortality
 
 on:
   schedule:
-    # 02:00 UTC on the first day of every month
-    - cron: "0 2 1 * *"
+    # 02:14 UTC on the fourth day of every month
+    - cron: "14 2 4 * *"
   workflow_dispatch: {}
 
 permissions: {}
