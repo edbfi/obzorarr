@@ -1037,8 +1037,9 @@ obzorarr is a Bun web repo with edbfi-ci's Bun web templates:
 - `.pre-commit-config.yaml`: Biome, `biome-migrate`, `check-peers`, the `tests` hook, plus a
   `check` hook (`bun run --bun check`), keeping the vendored-skill exclusions and the `docs-set`
   hook.
-- In `.github/workflows/ci.yml`, the required `ci-ok` job installs Python 3.15 with uv and shares
-  one `bun ci` across prek, Chromium installation, build and smoke. It puts failing `node`, `npm`
+- In `.github/workflows/ci.yml`, the owner approved combining the template's checks and smoke
+  jobs into the required `ci-ok` job to share one `bun ci`. It installs Python 3.15 with uv,
+  runs prek, installs Chromium, builds and runs smoke. It puts failing `node`, `npm`
   and `npx` commands on `PATH` before installing dependencies. The separate `audit` job runs
   outside PRs. The weekly run is `29 3 * * 0`.
 - `.github/dependabot.yml` covers `github-actions`, `pre-commit` and `bun`, and

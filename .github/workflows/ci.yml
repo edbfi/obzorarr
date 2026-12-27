@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Keep ci-ok unconditional so every pull request reports the required check.
+# Add required PR checks as steps in ci-ok. If they need separate jobs, make ci-ok
+# aggregate their results again so a failure in any of them blocks merging.
 # Bun only: a bare bin runs its `#!/usr/bin/env node` with the runner's Node, so scripts run with
 # `bun run --bun`, bins with `bunx --bun`, and lifecycle scripts call `bun --bun <bin>` (bun ci
 # ignores --bun there, oven-sh/bun#44584).
