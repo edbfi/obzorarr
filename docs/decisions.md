@@ -423,9 +423,11 @@ Actions and the prek hooks. No prereleases. A new dependency joins at its newest
 
 Changes to how dependencies are updated go to edbfi-ci, not to this repo.
 
-The one exception to the newest release is a major that another part of the stack doesn't support
-yet: it waits, on the newest release of the major before, until that part does (TypeScript 7 until
-the Svelte tooling supports it, D2).
+If another part of the stack doesn't support a new major yet, stay on the newest release of the
+previous major until it does (TypeScript 7 until the Svelte tooling supports it, D2).
+
+CI uses `latest-known` for prek so the pinned `j178/prek-action` can verify the download against
+its bundled SHA-256 checksum. A new stable prek release waits until the action includes its checksum.
 
 The one exception to "no prereleases" is Drizzle ORM and Drizzle Kit with embedded Turso: they
 follow the `rc` dist-tag until 1.0.0 is stable, because the stable 0.x line has no
